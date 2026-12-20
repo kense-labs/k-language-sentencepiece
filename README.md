@@ -1,35 +1,63 @@
 # k-language-sentencepiece
 
-K1744 · 子词模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+English | [简体中文](README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.1.2-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
+
+**K1744** · Pure-K **子词模型** library (`科学计算与智能 / 自然语言`) for the [Kense K Language Ecosystem](https://github.com/kense-labs/kense/tree/main/ecosystem).
+
+## Overview
 
 SentencePiece 风格空白标记与定宽 UTF-8 安全子词切分器，保留全部原文偏移且不切断多字节 UTF-8 字符。
 
-## 架构与安装
+## Architecture
 
-根门面 [`language_sentencepiece.k`](language_sentencepiece.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+- **Public Facade**: [`language_sentencepiece.k`](language_sentencepiece.k) (`namespace language_sentencepiece;`) exposes stable domain types, diagnostics, and primary APIs.
+- **Isolated Internals**: [`internal/`](internal/) (`language_sentencepiece_core.k`) encapsulates core algorithms and invariants in package-scoped namespaces for collision-free multi-package imports.
+- **Zero Native/FFI Dependencies**: 100% pure K (`>=0.8.5`), offline-lockable via `k.kcl` + `k.lock`.
 
-在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_sentencepiece;`：
+## Installation & Usage
+
+Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-language-sentencepiece --version "^0.1.1"
+k add kense-labs/k-language-sentencepiece --version "^0.1.2"
 k lock
 k audit
 ```
 
-## 本地验证与版本演进
+Import the root module in your K source file:
 
-[实现](language_sentencepiece.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+```k
+import language_sentencepiece;
+```
+
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+
+## Verification & Quality Gates
+
+| Gate | Status | Evidence |
+| --- | --- | --- |
+| Pure-K Purity | **PASS** (zero FFI / foreign code) | [`language_sentencepiece.k`](language_sentencepiece.k) |
+| End-to-End Tests | **PASS** (**100.00%** `.k` line coverage via `clang --coverage` + `llvm-cov`) | [`tests/e2e.k`](tests/e2e.k) |
+| Formal Verification | **PASS x2** (15 bounded observations, TLC 1.7.4 `Prefix` & `Full`, `able-to-fail`, `escape-hatches: 0`) | [`verification/README.md`](verification/README.md) |
+| Mutation Testing | **KILLED** (single-site source mutant caught with recorded counterexample) | [`verification/contract.json`](verification/contract.json) |
+| Package & SemVer | **PASS** (`k lock`, `k audit`, `k build`, `k publish --dry-run`, consumer install verified) | [`k.kcl`](k.kcl) · [`CHANGELOG.md`](CHANGELOG.md) |
+
+Run all checks locally:
 
 ```sh
 k task ci
-# 或分步执行：
-k install --locked --offline
-k test --locked --offline
-k verify
-k build --locked --offline
-k publish --dry-run
 ```
 
-验证域：最大片字节数、中英混合与空串输入共 24 组状态，验证覆盖总字节数严格守恒。
+Verification domain: 最大片字节数、中英混合与空串输入共 24 组状态，验证覆盖总字节数严格守恒。
 
-[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
+## Versioning & Documentation
+
+This package follows [SemVer 2.0.0](https://semver.org/) and the [K Ecosystem Versioning Policy](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md).
+
+- [CHANGELOG](CHANGELOG.md) · [Architecture & Design](DESIGN.md) · [API Specification](API.md) · [Acceptance Criteria](ACCEPTANCE.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
