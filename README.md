@@ -1,6 +1,6 @@
 # k-language-sentencepiece
 
-K1744 · 子词模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1744 · 子词模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SentencePiece 风格空白标记与定宽 UTF-8 安全子词切分器，保留全部原文偏移且不切断多字节 UTF-8 字符。
 
@@ -11,7 +11,7 @@ SentencePiece 风格空白标记与定宽 UTF-8 安全子词切分器，保留�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_sentencepiece;`：
 
 ```sh
-k add kense-labs/k-language-sentencepiece --version "^0.1.0"
+k add kense-labs/k-language-sentencepiece --version "^0.1.1"
 k lock
 k audit
 ```
