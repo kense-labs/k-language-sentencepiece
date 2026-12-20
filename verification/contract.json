@@ -1,0 +1,8 @@
+{
+  "scope": "SentencePiece 风格空白标记与定宽 UTF-8 安全子词切分器，保留全部原文偏移且不切断多字节 UTF-8 字符。",
+  "domain": "最大片字节数、中英混合与空串输入共 24 组状态，验证覆盖总字节数严格守恒。",
+  "mutant": [
+    "    if max_piece < 3 || max_piece > 32 {",
+    "    if max_piece < 3 || max_piece >= 32 {"
+  ]
+}
