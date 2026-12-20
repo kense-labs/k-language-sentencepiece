@@ -1,7 +1,7 @@
 namespace language_sentencepiece;
 
 import std;
-import .internal.core;
+import .internal.language_sentencepiece_core;
 
 struct SpEncode {
     ok:            bool = false,
@@ -26,7 +26,7 @@ fn encode_text(text: const u8[:], max_piece: i64) -> SpEncode {
     var cur_len: i64 = 0;
     var spaces:  i64 = 0;
     while i < text.len {
-        let cl = core::utf8_char_len(text[i]);
+        let cl = language_sentencepiece_core::utf8_char_len(text[i]);
         if i + cl > text.len {
             return SpEncode { ok: false, rc: 2, .. };
         }
