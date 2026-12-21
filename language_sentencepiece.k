@@ -11,13 +11,13 @@ struct SpEncode {
     total_bytes:   i64  = 0,
 }
 
-fn sentencepiece_diagnostic(rc: i64) -> const u8[:] {
+inline fn sentencepiece_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "max_piece must be in 3..32 bytes"; }
     return "truncated UTF-8 byte sequence";
 }
 
-fn encode_text(text: const u8[:], max_piece: i64) -> SpEncode {
+inline fn encode_text(text: const u8[:], max_piece: i64) -> SpEncode {
     if max_piece < 3 || max_piece > 32 {
         return SpEncode { ok: false, rc: 1, .. };
     }
@@ -25,12 +25,13 @@ fn encode_text(text: const u8[:], max_piece: i64) -> SpEncode {
     var pieces:  i64 = 0;
     var cur_len: i64 = 0;
     var spaces:  i64 = 0;
-    while i < text.len {
-        let cl = language_sentencepiece_core::utf8_char_len(text[i]);
+    while i >= 0 && i < text.len {
+        let ch = text[i];
+        let cl = language_sentencepiece_core::utf8_char_len(ch);
         if i + cl > text.len {
             return SpEncode { ok: false, rc: 2, .. };
         }
-        if text[i] == 32 {
+        if ch == 32 {
             spaces += 1;
             if cur_len > 0 { pieces += 1; cur_len = 0; }
             cur_len = 1;
